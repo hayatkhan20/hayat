@@ -1,0 +1,619 @@
+const navItems = [
+  { label: 'Research', href: '#research' },
+  { label: 'Education', href: '#education' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Publications', href: '#publications' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Awards', href: '#awards' },
+  { label: 'CV', href: '#cv' },
+  { label: 'Contact', href: '#contact' },
+];
+
+// Update these placeholder links before publishing.
+const links = {
+  cv: `${import.meta.env.BASE_URL}cv.pdf`,
+  email: 'mailto:hayatgcmhs@gmail.com',
+  github: 'https://github.com/hayatkhan20',
+  linkedin: 'https://www.linkedin.com/in/hayat-gis/',
+  twitter: 'https://x.com/yousafzai_hayat',
+  scholar: 'https://scholar.google.com/citations?user=_1o81_cAAAAJ&hl=en',
+};
+
+const profileImage = `${import.meta.env.BASE_URL}profile.jpg`;
+
+const researchInterests = [
+  {
+    title: 'GeoAI and Spatial Data Science',
+    description:
+      'Machine learning, deep learning, spatial modeling, geospatial intelligence, and AI-assisted decision support.',
+  },
+  {
+    title: 'Remote Sensing for Agriculture and Climate Applications',
+    description:
+      'Satellite imagery, crop monitoring, cropland classification, land surface temperature, and environmental analysis.',
+  },
+  {
+    title: 'Disaster Risk and Early Warning Systems',
+    description:
+      'Multi-hazard platforms, GLOF risk, glacier inventories, climate risk, and geospatial decision support.',
+  },
+  {
+    title: 'Web GIS and Geospatial Infrastructure',
+    description:
+      'Interactive mapping, spatial databases, GeoServer, PostGIS, APIs, dashboards, and scalable GIS platforms.',
+  },
+  {
+    title: 'Land Information Systems and Cadastral GIS',
+    description:
+      'Land records, parcel systems, cadastral mapping, land governance, and spatial planning.',
+  },
+  {
+    title: 'IoT, Telemetry, and Real-Time Geospatial Systems',
+    description:
+      'GPS tracking, sensor integration, cloud-based telemetry, and real-time geospatial monitoring.',
+  },
+];
+
+const education = [
+  {
+    degree: 'B.E. Geo-Informatics Engineering',
+    school: 'National University of Sciences and Technology, Islamabad, Pakistan',
+    period: '2020 to 2024',
+    details: ['GPA: 3.74/4.00', 'High Achiever Scholarship', 'NUST High Achiever Award'],
+  },
+  {
+    degree: 'A-levels, Science',
+    school: 'Roots IVY International, Islamabad, Pakistan',
+    period: '2017 to 2020',
+    details: ['Grade: A'],
+  },
+  {
+    degree: 'O-levels, Science',
+    school: 'The Fazle Haq College, Mardan, Pakistan',
+    period: '2015 to 2017',
+    details: ["Grade: 7 A's", 'Fully Funded Scholarship, Government of Pakistan, KPK'],
+  },
+];
+
+const experience = [
+  {
+    role: 'Full Stack GIS Developer',
+    organization: 'Geometro GmbH, Barbing, Germany',
+    organizationUrl: 'https://geometro.de/',
+    period: 'July 2024 to Present',
+    links: [
+      { label: 'GeoMetro', href: 'https://geometro.de/' },
+      { label: 'GeoMetro Cockpit', href: 'https://territory-sales-management.com' },
+    ],
+    points: [
+      'Contributed to GeoMetro Cockpit, ASB Viewer, and multiple Web GIS modules across enterprise platforms.',
+      'Delivered 50+ feature enhancements including ZIP-code management, dynamic visualization, authentication, and country-wide layers.',
+      'Implemented PDF and CSV export tools for geospatial data reporting.',
+      'Improved application performance, usability, and backend stability across geospatial systems.',
+    ],
+  },
+  {
+    role: 'Research Assistant',
+    organization: 'Institute of Geographical Information Systems, NUST',
+    organizationUrl: 'https://igis.nust.edu.pk/',
+    period: 'March 2024 to February 2025',
+    links: [{ label: 'IGIS', href: 'https://igis.nust.edu.pk/' }],
+    points: [
+      'Contributed to the Precision Agriculture Flagship Initiative.',
+      'Applied GIS and remote sensing techniques for optimizing agricultural inputs.',
+      'Supported data-driven precision farming methodologies.',
+      'Assisted in spatial data analysis for sustainable agriculture research.',
+    ],
+  },
+  {
+    role: 'GIS Engineer',
+    organization: 'KFA Software Pvt. Ltd., Islamabad, Pakistan',
+    organizationUrl: 'https://kfasoftware.com/',
+    period: 'May 2023 to July 2024',
+    links: [
+      { label: 'KFA Software', href: 'https://kfasoftware.com/' },
+      { label: 'PMD', href: 'https://kfasoftware.com/' },
+      { label: 'NDMA', href: 'https://www.ndma.gov.pk/' },
+    ],
+    points: [
+      'Developed GIS algorithms for automated weather map interpolation.',
+      'Engineered a web-based disaster management platform for multi-hazard early warning systems.',
+      'Contributed to national glacier and glacial lake inventories for Pakistan.',
+      'Prepared standardized geospatial datasets for integration into the Global Glaciers Inventory.',
+    ],
+  },
+  {
+    role: 'Web GIS Intern',
+    organization: 'GIS Plus Total Solution Pvt. Ltd., Islamabad, Pakistan',
+    organizationUrl: 'https://www.gisplus.net/',
+    period: 'June 2022 to March 2023',
+    links: [{ label: 'GIS Plus', href: 'https://www.gisplus.net/' }],
+    points: [
+      'Collaborated on Web GIS application development and spatial analysis projects.',
+      'Performed map digitization and geospatial data preparation.',
+      'Assisted in GIS programming and visualization tasks.',
+    ],
+  },
+];
+
+const projects = [
+  {
+    title: 'Precision Agriculture: Remote Sensing-Based System Characterization',
+    description:
+      'Developed remote sensing-based methodologies to optimize agricultural inputs at small farm scales. Processed high-resolution satellite datasets for crop system characterization and supported sustainable precision agriculture through data-driven analysis.',
+    tags: ['Remote Sensing', 'Precision Agriculture', 'GIS', 'Satellite Imagery'],
+  },
+  {
+    title: 'Glacier and Glacial Lake Inventory of Northern Pakistan',
+    description:
+      'Created updated glacier and glacial lake inventories for northern Pakistan under the GLOF-II project. Generated standardized geospatial datasets for climate risk assessment and hazard analysis related to Glacial Lake Outburst Floods.',
+    tags: ['Remote Sensing', 'Glacier Inventory', 'GLOF', 'Climate Risk'],
+  },
+  {
+    title: 'National Common Operating Picture for Disaster Management',
+    description:
+      'Developed a web-based geospatial platform for multi-hazard disaster management, early warning, risk assessment, and spatial data integration using modern Web GIS technologies.',
+    tags: ['Disaster Management', 'Web GIS', 'GeoServer', 'GDAL', 'Django', 'React'],
+    links: [{ label: 'NDMA', href: 'https://www.ndma.gov.pk/' }],
+  },
+  {
+    title: 'Cropland Mapping Using Random Forest and ANN',
+    description:
+      'Applied Random Forest and Artificial Neural Networks on fused optical-radar datasets for cropland classification, achieving high classification accuracy and evaluating model performance for agricultural mapping.',
+    tags: ['Machine Learning', 'Random Forest', 'ANN', 'Cropland Mapping', 'Remote Sensing'],
+    links: [
+      {
+        label: 'GitHub',
+        href: 'https://github.com/hayatkhan20/Precision-Cropland-Mapping-Unveiling-Agricultural-Patterns-with-Machine-Learning',
+      },
+    ],
+  },
+  {
+    title: 'Sustainable Rural Development in Shangla: Organic Farming Site Selection',
+    description:
+      'Developed a Spatial Decision Support System using GIS, Python, and AHP to identify optimal sites for organic farming and support sustainable rural employment.',
+    tags: ['GIS', 'AHP', 'Site Suitability', 'Rural Development', 'SDSS'],
+    links: [
+      {
+        label: 'GitHub',
+        href: 'https://github.com/hayatkhan20/Identification-of-suitable-sites-for-organic-farming-in-Shangla',
+      },
+    ],
+  },
+  {
+    title: 'GeoMetro Cockpit: Multi-Country Territory Planning and Web GIS Platform',
+    description:
+      'Contributed to a multi-country Web GIS cockpit supporting Germany, Austria, Switzerland, France, Belgium, and Italy. Implemented ZIP-code mapping, visualization, legends, popups, export tools, and country-specific viewers.',
+    tags: ['Web GIS', 'React', 'Geospatial Visualization', 'Enterprise GIS'],
+    links: [
+      { label: 'Project', href: 'https://territory-sales-management.com' },
+      { label: 'GeoMetro', href: 'https://geometro.de/' },
+    ],
+  },
+  {
+    title: 'AI-Based Geospatial Common Operating Picture',
+    description:
+      'Designed an AI-driven geospatial decision-support system for real-time situational awareness, workflow automation, and intelligent map-based analysis using computer vision and deep learning.',
+    tags: ['GeoAI', 'Computer Vision', 'Decision Support', 'Deep Learning'],
+  },
+  {
+    title: 'LULC Classification, Accuracy Assessment, and Future Prediction in GEE',
+    description:
+      'Implemented land use and land cover classification workflows in Google Earth Engine, including accuracy assessment and future land-cover prediction for spatial change analysis.',
+    tags: ['Google Earth Engine', 'LULC', 'Remote Sensing', 'Accuracy Assessment'],
+    links: [
+      {
+        label: 'GitHub',
+        href: 'https://github.com/hayatkhan20/LULC-Classification-Accuracy-Assessment-and-Future-Prediction-in-GEE',
+      },
+    ],
+  },
+  {
+    title: 'Image Classification with CNNs Using TensorFlow and Keras',
+    description:
+      'Built a convolutional neural network workflow for image classification using TensorFlow and Keras, covering model training, evaluation, and prediction.',
+    tags: ['Deep Learning', 'CNN', 'TensorFlow', 'Keras'],
+    links: [
+      {
+        label: 'GitHub',
+        href: 'https://github.com/hayatkhan20/Image-Classification-with-Convolutional-Neural-Networks-using-TensorFlow-and-Keras',
+      },
+    ],
+  },
+  {
+    title: 'North Carolina Election Portal',
+    description:
+      'Developed a web-based election information portal with structured data views and interactive user-facing components for civic information access.',
+    tags: ['React', 'Web Application', 'Data Portal', 'Civic Technology'],
+    links: [{ label: 'GitHub', href: 'https://github.com/hayatkhan20/demo-nc' }],
+  },
+  {
+    title: 'UAV-Based Photogrammetric Terrain and Elevation Modeling Using Pix4D',
+    description:
+      'Generated terrain and elevation products from UAV imagery using photogrammetric processing workflows in Pix4D for geospatial surface analysis.',
+    tags: ['UAV', 'Photogrammetry', 'Pix4D', 'Terrain Modeling', 'Elevation Modeling'],
+    links: [
+      {
+        label: 'Project',
+        href: 'https://www.upwork.com/freelancers/~01eda5ebab383ff0f4?p=1926209692458889216',
+      },
+    ],
+  },
+];
+
+const skillGroups = [
+  {
+    title: 'Geospatial and Remote Sensing',
+    skills: [
+      'ArcGIS Pro',
+      'ArcGIS Desktop',
+      'QGIS',
+      'GDAL',
+      'Rasterio',
+      'GeoPandas',
+      'Google Earth Engine',
+      'Erdas Imagine',
+      'Pix4D',
+    ],
+  },
+  {
+    title: 'Web GIS',
+    skills: ['Leaflet', 'React-Leaflet', 'Mapbox', 'MapLibre', 'OpenLayers', 'GeoServer', 'WMS', 'WFS', 'WMTS', 'OSM'],
+  },
+  {
+    title: 'Programming',
+    skills: ['Python', 'JavaScript', 'React', 'Node.js', 'Express', 'Django', 'R', 'C++', 'C#', 'Git'],
+  },
+  {
+    title: 'Spatial Databases and Backend',
+    skills: ['PostgreSQL', 'PostGIS', 'MySQL', 'MongoDB', 'REST APIs', 'Spatial indexing', 'AWS RDS', 'AWS S3', 'DynamoDB'],
+  },
+  {
+    title: 'Machine Learning and GeoAI',
+    skills: ['TensorFlow', 'PyTorch', 'Scikit-learn', 'Random Forest', 'CNN', 'ANN', 'YOLO', 'Computer Vision', 'LLM Integration'],
+  },
+  {
+    title: 'IoT and Telemetry',
+    skills: ['AWS IoT Core', 'ESP32', 'Arduino', 'GPS sensors', 'MQTT', 'HTTP telemetry', 'Real-time tracking'],
+  },
+];
+
+const awards = [
+  { text: 'Winner, Partnership for Climate Action, NUST, 2024' },
+  { text: 'Finalist, FICS 2024, Finding Innovative and Creative Solutions', href: 'https://fics.nust.edu.pk/' },
+  { text: 'IDEAS 2024 Showcase' },
+  { text: 'NUST High Achiever Award' },
+  { text: 'High Achiever Scholarship' },
+];
+
+function Header() {
+  return (
+    <header className="site-header">
+      <nav className="nav" aria-label="Main navigation">
+        <a className="nav-brand" href="#top" aria-label="Hayat Ullah Abid home">
+          Hayat Ullah Abid
+        </a>
+        <div className="nav-links">
+          {navItems.map((item) => (
+            <a key={item.href} href={item.href}>
+              {item.label}
+            </a>
+          ))}
+        </div>
+      </nav>
+    </header>
+  );
+}
+
+function ExternalLink({ href, children, variant = 'secondary', download }) {
+  const isMail = href.startsWith('mailto:');
+  const className = variant === 'primary' ? 'button button-primary' : 'button';
+
+  return (
+    <a
+      className={className}
+      href={href}
+      target={isMail || download ? undefined : '_blank'}
+      rel={isMail || download ? undefined : 'noreferrer'}
+      download={download}
+    >
+      {children}
+    </a>
+  );
+}
+
+function Section({ id, eyebrow, title, children, className = '' }) {
+  return (
+    <section id={id} className={`section ${className}`}>
+      <div className="section-heading">
+        {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+        <h2>{title}</h2>
+      </div>
+      <div className="section-content">{children}</div>
+    </section>
+  );
+}
+
+function Hero() {
+  return (
+    <section id="top" className="hero" aria-labelledby="hero-title">
+      <div className="profile-panel">
+        <img className="profile-photo" src={profileImage} alt="Portrait placeholder for Hayat Ullah Abid" />
+        <div>
+          <h2 id="hero-title">Hayat Ullah Abid</h2>
+          <p className="role">Geo-Informatics Engineer | Prospective Graduate Researcher</p>
+          <p className="location">Islamabad, Pakistan</p>
+          <a className="email-link" href={links.email}>
+            hayatgcmhs@gmail.com
+          </a>
+        </div>
+        <div className="button-row" aria-label="Profile links">
+          <ExternalLink href={links.cv} variant="primary">
+            CV
+          </ExternalLink>
+          <ExternalLink href={links.email}>Email</ExternalLink>
+          <ExternalLink href={links.github}>GitHub</ExternalLink>
+          <ExternalLink href={links.linkedin}>LinkedIn</ExternalLink>
+          <ExternalLink href={links.twitter}>X/Twitter</ExternalLink>
+          <ExternalLink href={links.scholar}>Google Scholar</ExternalLink>
+        </div>
+      </div>
+
+      <div className="bio-panel">
+        <p>
+          I am a Geo-Informatics Engineer and Full Stack GIS Developer with research interests in GeoAI, remote sensing,
+          spatial data science, Web GIS, and environmental geospatial systems. My work focuses on building data-driven
+          geospatial solutions for precision agriculture, disaster risk management, glacier and GLOF assessment, land
+          information systems, and spatial decision support.
+        </p>
+        <p>
+          I received my B.E. in Geo-Informatics Engineering from the National University of Sciences and Technology,
+          Pakistan, and have worked on research and applied geospatial projects involving satellite imagery, machine
+          learning, Web GIS platforms, spatial databases, IoT telemetry, and cloud-integrated geospatial systems. I am
+          currently seeking funded MS/PhD opportunities in GIScience, GeoAI, remote sensing, and spatial data science.
+        </p>
+        <p className="research-line">
+          <strong>Research interests:</strong> GeoAI, Remote Sensing, Spatial Data Science, Web GIS, Disaster Risk,
+          Precision Agriculture
+        </p>
+      </div>
+    </section>
+  );
+}
+
+function ResearchCard({ title, description }) {
+  return (
+    <article className="card research-card">
+      <h3>{title}</h3>
+      <p>{description}</p>
+    </article>
+  );
+}
+
+function TimelineItem({ item }) {
+  return (
+    <article className="timeline-item">
+      <div>
+        <h3>{item.role}</h3>
+        <p className="organization">
+          {item.organizationUrl ? (
+            <a href={item.organizationUrl} target="_blank" rel="noreferrer">
+              {item.organization}
+            </a>
+          ) : (
+            item.organization
+          )}
+        </p>
+      </div>
+      <p className="period">{item.period}</p>
+      {item.links && (
+        <div className="timeline-links" aria-label={`${item.role} links`}>
+          {item.links.map((link) => (
+            <a key={link.href + link.label} href={link.href} target="_blank" rel="noreferrer">
+              {link.label}
+            </a>
+          ))}
+        </div>
+      )}
+      <ul>
+        {item.points.map((point) => (
+          <li key={point}>{point}</li>
+        ))}
+      </ul>
+    </article>
+  );
+}
+
+function ProjectCard({ project }) {
+  return (
+    <article className="card project-card">
+      <h3>{project.title}</h3>
+      <p>{project.description}</p>
+      <div className="tag-list" aria-label={`${project.title} tags`}>
+        {project.tags.map((tag) => (
+          <span key={tag}>{tag}</span>
+        ))}
+      </div>
+      {project.links && (
+        <div className="project-links" aria-label={`${project.title} links`}>
+          {project.links.map((link) => (
+            <a key={link.href} href={link.href} target="_blank" rel="noreferrer">
+              {link.label}
+            </a>
+          ))}
+        </div>
+      )}
+    </article>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="footer">
+      <p>&copy; 2026 Hayat Ullah Abid. Built with React and hosted on GitHub Pages.</p>
+    </footer>
+  );
+}
+
+export default function App() {
+  return (
+    <>
+      <Header />
+      <main className="page-shell">
+        <Hero />
+
+        <Section id="research" eyebrow="Research" title="Research Interests">
+          <div className="card-grid">
+            {researchInterests.map((interest) => (
+              <ResearchCard key={interest.title} {...interest} />
+            ))}
+          </div>
+        </Section>
+
+        <Section id="education" eyebrow="Training" title="Education">
+          <div className="timeline">
+            {education.map((item) => (
+              <article className="timeline-item compact" key={item.degree}>
+                <div>
+                  <h3>{item.degree}</h3>
+                  <p className="organization">{item.school}</p>
+                </div>
+                <p className="period">{item.period}</p>
+                <ul>
+                  {item.details.map((detail) => (
+                    <li key={detail}>{detail}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </Section>
+
+        <Section id="experience" eyebrow="Academic and Applied Work" title="Experience" className="dense-section">
+          <div className="timeline">
+            {experience.map((item) => (
+              <TimelineItem key={`${item.role}-${item.period}`} item={item} />
+            ))}
+          </div>
+        </Section>
+
+        <Section id="projects" eyebrow="Selected Work" title="Selected Projects" className="dense-section">
+          <div className="project-grid">
+            {projects.map((project) => (
+              <ProjectCard key={project.title} project={project} />
+            ))}
+          </div>
+        </Section>
+
+        <Section id="publications" eyebrow="Writing" title="Publications and Presentations">
+          <div className="publication-list">
+            <article>
+              <h3>Journal Manuscript</h3>
+              <p>
+                Abid, H. U., Zafar, M., Siddiqui, M. S., Arslan, M., Shah, W. U. Machine Learning-Based Land Use and
+                Land Cover Classification for Assessing Land Surface Temperature in Swat Valley, Pakistan. Manuscript
+                ready for submission.
+              </p>
+            </article>
+            <article>
+              <h3>Conference Papers and Presentations</h3>
+              <p>
+                Abid, H. U., Farooq, M., Arslan, M., Aslam, A. Promoting Sustainable Livelihoods in Shangla: A
+                Geospatial Analysis for Organic Farming Suitability. Accepted for Oral Presentation, SUPTM 2026, MDPI /
+                Sciforum.
+              </p>
+              <p>
+                Abid, H. U., Zafar, S. M., Arslan, M., Essa, M. Unlocking the Potential: Leveraging Blockchain for Land
+                Parcel Tokenization in Pakistan's Land Management. Universidad Politecnica de Cartagena.
+              </p>
+              <div className="publication-links" aria-label="Blockchain publication links">
+                <a
+                  href="https://repositorio.upct.es/entities/publication/aab6a932-ebc8-436d-8424-31ad693d3a15"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Repository
+                </a>
+                <a
+                  href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=_1o81_cAAAAJ&citation_for_view=_1o81_cAAAAJ:u-x6o8ySG0sC"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Scholar
+                </a>
+              </div>
+            </article>
+          </div>
+        </Section>
+
+        <Section id="skills" eyebrow="Methods" title="Technical Skills" className="dense-section">
+          <div className="skills-grid">
+            {skillGroups.map((group) => (
+              <article className="skill-group" key={group.title}>
+                <h3>{group.title}</h3>
+                <p>{group.skills.join(', ')}</p>
+              </article>
+            ))}
+          </div>
+        </Section>
+
+        <Section id="awards" eyebrow="Recognition" title="Awards" className="dense-section">
+          <article className="award-panel">
+            <ul className="award-list">
+              {awards.map((award) => (
+                <li key={award.text}>
+                  {award.href ? (
+                    <a href={award.href} target="_blank" rel="noreferrer">
+                      {award.text}
+                    </a>
+                  ) : (
+                    award.text
+                  )}
+                </li>
+              ))}
+            </ul>
+          </article>
+        </Section>
+
+        <Section id="cv" eyebrow="Curriculum Vitae" title="CV" className="dense-section">
+          <div className="cv-panel">
+            <div>
+              <h3>Academic CV</h3>
+              <p>Full academic CV available as PDF.</p>
+            </div>
+            <ExternalLink href={links.cv} variant="primary" download="Hayat-Ullah-Abid-CV.pdf">
+              Download CV
+            </ExternalLink>
+          </div>
+        </Section>
+
+        <Section id="contact" eyebrow="Contact" title="Contact">
+          <div className="contact-panel">
+            <div>
+              <h3>Hayat Ullah Abid</h3>
+              <p>Islamabad, Pakistan</p>
+              <p>
+                Email: <a href={links.email}>hayatgcmhs@gmail.com</a>
+              </p>
+              <p>
+                Open to funded MS/PhD opportunities in GIScience, GeoAI, remote sensing, spatial data science, and
+                environmental geospatial systems.
+              </p>
+            </div>
+            <div className="button-row contact-buttons">
+              <ExternalLink href={links.email} variant="primary">
+                Email
+              </ExternalLink>
+              <ExternalLink href={links.linkedin}>LinkedIn</ExternalLink>
+              <ExternalLink href={links.github}>GitHub</ExternalLink>
+              <ExternalLink href={links.twitter}>X/Twitter</ExternalLink>
+              <ExternalLink href={links.scholar}>Google Scholar</ExternalLink>
+            </div>
+          </div>
+        </Section>
+      </main>
+      <Footer />
+    </>
+  );
+}
