@@ -335,6 +335,11 @@ li + li {
   margin-top: 0.55rem;
 }
 
+.card .project-context {
+  color: var(--accent);
+  font-weight: 700;
+}
+
 .timeline {
   display: grid;
   gap: 1rem;
@@ -620,6 +625,7 @@ li + li {
     min-height: 40px;
   }
 
+  #talks,
   #skills,
   #awards,
   #cv,
@@ -628,6 +634,7 @@ li + li {
     padding: 1.15rem 0;
   }
 
+  #talks .section-content,
   #skills .section-content,
   #awards .section-content,
   #cv .section-content,
@@ -635,6 +642,7 @@ li + li {
     flex: 0 1 auto;
   }
 
+  #talks .section-heading,
   #skills .section-heading,
   #awards .section-heading,
   #cv .section-heading,
