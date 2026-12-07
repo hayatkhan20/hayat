@@ -4,6 +4,7 @@ const navItems = [
   { label: 'Experience', href: '#experience' },
   { label: 'Projects', href: '#projects' },
   { label: 'Publications', href: '#publications' },
+  { label: 'Talks', href: '#talks' },
   { label: 'Skills', href: '#skills' },
   { label: 'Awards', href: '#awards' },
   { label: 'CV', href: '#cv' },
@@ -139,6 +140,42 @@ const experience = [
 
 const projects = [
   {
+    title: 'Urban Heat Decision Intelligence — Building-Level Heat Exposure and Cooling Prioritization',
+    context: 'FortyGuard Hackathon ’26 · August 18–30, 2026',
+    description:
+      'Led a two-person team in a pilot at the University of Maryland, College Park. We combined FortyGuard 60 m temperature estimates, Overture Maps buildings, Sentinel-2 leaf area index, and a NAIP-derived canopy height model. We modeled sun and tree shade on roofs and façades at four times on August 29 to rank buildings for cooling assessment.',
+    outcome:
+      'Linked 12,088 temperature estimates to 3,694 building profiles. Ranked 739 buildings in the highest relative priority group and screened 308 preliminary tree-planting zones for field verification. Delivered six reproducible notebooks and helped build and present the public dashboard.',
+    tags: ['Urban Heat', 'Python', 'Google Earth Engine', 'Solar Modeling', 'React', 'MapLibre GL JS'],
+    links: [
+      { label: 'Live Dashboard', href: 'https://urban-heat-decision-intelligence.onrender.com/' },
+      { label: 'Code and Notebooks', href: 'https://github.com/hayatkhan20/umd-urban-heat-exposure' },
+    ],
+  },
+  {
+    title: '3D Roof Reconstruction and Solar Panel Placement',
+    context: 'Personal Learning Project · October–November 2026',
+    description:
+      'Built a Python workflow to reconstruct a roof from a digital surface model and aerial RGB imagery at 10 cm resolution. Used slope and aspect to identify roof faces, fitted planes, detected obstructions, and placed panels on sloping surfaces with clearances.',
+    outcome:
+      'Reconstructed 493.21 m² of roof plan area across 11 main roof regions. Placed 55 panels with a combined surface area of 109.90 m² and passed all nine geometry checks. Delivered a reproducible notebook, GIS layers, and an interactive 3D model.',
+    tags: ['Python', 'Rasterio', 'SciPy', '3D Reconstruction', 'Solar PV'],
+    links: [{ label: 'Code and 3D Outputs', href: 'https://github.com/hayatkhan20/YPL' }],
+  },
+  {
+    title: 'Uncounted Solar Gigawatts — Rooftop Solar PV Web GIS Dashboard',
+    context: 'HeraldX · Individual Learning Project · August 2026',
+    description:
+      'Built the interactive map and backend APIs for selected study areas in Islamabad, Lahore, and Karachi. Integrated supplied GeoJSON for buildings, solar PV polygons, and study-area boundaries. Added multi-area filtering, rooftop popups, GeoJSON caching, and automated tests.',
+    outcome:
+      'Summarized 5,055 mapped PV features covering 124,771 m². Estimated 28.05 MW of installed capacity across the three study areas using assumptions of 2.58 m² and 580 W per panel. Delivered a public dashboard and a Dockerized application.',
+    tags: ['Web GIS', 'React', 'TypeScript', 'MapLibre GL JS', 'Node.js', 'Docker'],
+    links: [
+      { label: 'Live Dashboard', href: 'https://uncounted-solar-gigawatts.onrender.com/' },
+      { label: 'Source Code', href: 'https://github.com/hayatkhan20/solar-gigawatts' },
+    ],
+  },
+  {
     title: 'Precision Agriculture: Remote Sensing-Based System Characterization',
     description:
       'Developed remote sensing-based methodologies to optimize agricultural inputs at small farm scales. Processed high-resolution satellite datasets for crop system characterization and supported sustainable precision agriculture through data-driven analysis.',
@@ -226,7 +263,10 @@ const projects = [
     description:
       'Developed a web-based election information portal with structured data views and interactive user-facing components for civic information access.',
     tags: ['React', 'Web Application', 'Data Portal', 'Civic Technology'],
-    links: [{ label: 'GitHub', href: 'https://github.com/hayatkhan20/demo-nc' }],
+    links: [
+      { label: 'Live Portal', href: 'https://ncelectionslive.com/' },
+      { label: 'GitHub', href: 'https://github.com/hayatkhan20/demo-nc' },
+    ],
   },
   {
     title: 'UAV-Based Photogrammetric Terrain and Elevation Modeling Using Pix4D',
@@ -239,6 +279,33 @@ const projects = [
         href: 'https://www.upwork.com/freelancers/~01eda5ebab383ff0f4?p=1926209692458889216',
       },
     ],
+  },
+];
+
+const talks = [
+  {
+    title: 'GeoAI for Land Cover Mapping',
+    type: 'Invited Lecture',
+    date: '2026-09-28',
+    dateLabel: 'September 28, 2026',
+    description:
+      'Used satellite imagery to explain how training labels and spectral features support land cover classification, how to assess model accuracy, and how to use historical change to project future land cover.',
+  },
+  {
+    title: 'Studying Geo-Informatics at NUST',
+    type: 'Alumni Talk for First-Year Students',
+    date: '2026-09-03',
+    dateLabel: 'September 3, 2026',
+    description:
+      'Introduced incoming students to geo-informatics, the role of GIS, remote sensing, and spatial programming in the degree, and what to expect from student life at NUST.',
+  },
+  {
+    title: 'Geospatial Data Science and Web GIS in Industry',
+    type: 'Alumni Talk for Graduating Students',
+    date: '2025-04-16',
+    dateLabel: 'April 16, 2025',
+    description:
+      'Spoke with graduating students about how industry teams use spatial data analysis and Web GIS in applied projects.',
   },
 ];
 
@@ -429,7 +496,9 @@ function ProjectCard({ project }) {
   return (
     <article className="card project-card">
       <h3>{project.title}</h3>
+      {project.context && <p className="project-context">{project.context}</p>}
       <p>{project.description}</p>
+      {project.outcome && <p>{project.outcome}</p>}
       <div className="tag-list" aria-label={`${project.title} tags`}>
         {project.tags.map((tag) => (
           <span key={tag}>{tag}</span>
@@ -544,6 +613,20 @@ export default function App() {
                 </a>
               </div>
             </article>
+          </div>
+        </Section>
+
+        <Section id="talks" title="Invited Lecture and Alumni Talks" eyebrow="IGIS, NUST" className="dense-section">
+          <div className="publication-list">
+            {talks.map((talk) => (
+              <article key={talk.date}>
+                <h3>{talk.title}</h3>
+                <p>
+                  {talk.type} · <time dateTime={talk.date}>{talk.dateLabel}</time>
+                </p>
+                <p>{talk.description}</p>
+              </article>
+            ))}
           </div>
         </Section>
 
