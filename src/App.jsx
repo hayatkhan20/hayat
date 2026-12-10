@@ -448,14 +448,13 @@ function Hero() {
       </div>
 
       <div className="bio-panel">
-        <h2>GeoAI and Remote Sensing</h2>
         <p>
           I use satellite imagery, machine learning, and spatial analysis to study agriculture, climate, and disaster risk.
-          My projects include cropland mapping, glacier inventories, and building-level urban heat assessment.
+          I also build Web GIS tools that make spatial data easier to explore and use.
         </p>
         <p>
-          I earned my B.E. in Geo-Informatics Engineering from NUST with a CGPA of 3.74/4.00. I am seeking funded MS or
-          PhD opportunities in GeoAI, remote sensing, and spatial data science.
+          I am seeking funded MS or PhD opportunities in GeoAI, remote sensing, and spatial data science. I want to
+          develop methods that help researchers monitor environmental change and use that evidence to guide decisions.
         </p>
         <div className="button-row">
           <a className="button button-primary" href="#projects">View projects</a>

@@ -269,10 +269,6 @@ li + li {
   max-width: 62ch;
 }
 
-.bio-panel h2 {
-  font-size: clamp(1.8rem, 4vw, 2.85rem);
-}
-
 .bio-panel .button-row {
   margin-top: 0.25rem;
 }
