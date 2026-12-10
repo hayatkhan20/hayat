@@ -81,6 +81,29 @@ const education = [
 
 const experience = [
   {
+    role: 'Research Assistant, Precision Agriculture',
+    organization: 'Institute of Geographical Information Systems, NUST',
+    organizationUrl: 'https://igis.nust.edu.pk/',
+    period: 'March 2024 to February 2025',
+    links: [{ label: 'IGIS', href: 'https://igis.nust.edu.pk/' }],
+    points: [
+      'Used high-resolution satellite imagery and field observations to characterize cropping systems on small farms.',
+      'Interpolated field-sampled soil pH, organic matter, electrical conductivity, phosphorus, and potassium across tobacco-growing areas.',
+      'Supported the development and validation of methods for site-specific crop and soil management.',
+    ],
+  },
+  {
+    role: 'Full-Stack Web GIS Developer, Research Collaboration',
+    organization: 'Independent collaboration with Dr. Jason Windett, UNC Charlotte',
+    organizationUrl: 'https://sds.charlotte.edu/directory/jason-windett/',
+    period: 'May 2025 to April 2026',
+    links: [{ label: 'North Carolina Election Portal', href: 'https://ncelectionslive.com/' }],
+    points: [
+      'Developed a public platform for exploring voter registration, election history, and demographic data.',
+      'Built spatial database and analysis workflows to compare election and census data across time and geographic boundaries.',
+    ],
+  },
+  {
     role: 'Full Stack GIS Developer',
     organization: 'Geometro GmbH, Barbing, Germany',
     organizationUrl: 'https://geometro.de/',
@@ -90,23 +113,11 @@ const experience = [
       { label: 'GeoMetro Cockpit', href: 'https://territory-sales-management.com' },
     ],
     points: [
-      'Contributed to GeoMetro Cockpit, ASB Viewer, and multiple Web GIS modules across enterprise platforms.',
+      'Lead development of GeoMetro Cockpit, an enterprise Web GIS platform serving more than 300 companies, and contribute to ASB Viewer.',
+      'Supported the Cockpit’s expansion from Germany to Austria, Switzerland, France, Belgium, and Italy.',
       'Delivered 50+ feature enhancements including ZIP-code management, dynamic visualization, authentication, and country-wide layers.',
       'Implemented PDF and CSV export tools for geospatial data reporting.',
       'Improved application performance, usability, and backend stability across geospatial systems.',
-    ],
-  },
-  {
-    role: 'Research Assistant',
-    organization: 'Institute of Geographical Information Systems, NUST',
-    organizationUrl: 'https://igis.nust.edu.pk/',
-    period: 'March 2024 to February 2025',
-    links: [{ label: 'IGIS', href: 'https://igis.nust.edu.pk/' }],
-    points: [
-      'Contributed to the Precision Agriculture Flagship Initiative.',
-      'Applied GIS and remote sensing techniques for optimizing agricultural inputs.',
-      'Supported data-driven precision farming methodologies.',
-      'Assisted in spatial data analysis for sustainable agriculture research.',
     ],
   },
   {
@@ -161,6 +172,10 @@ const projects = [
       'Built a Python workflow to reconstruct a roof from a digital surface model and aerial RGB imagery at 10 cm resolution. Used slope and aspect to identify roof faces, fitted planes, detected obstructions, and placed panels on sloping surfaces with clearances.',
     outcome:
       'Reconstructed 493.21 m² of roof plan area across 11 main roof regions. Placed 55 panels with a combined surface area of 109.90 m² and passed all nine geometry checks. Delivered a reproducible notebook, GIS layers, and an interactive 3D model.',
+    details: [
+      'Fitted roof planes and built a triangular mesh from the elevation and aerial imagery inputs.',
+      'Measured 0.079 m root-mean-square error against the input DSM outside detected obstructions.',
+    ],
     tags: ['Python', 'Rasterio', 'SciPy', '3D Reconstruction', 'Solar PV'],
     links: [{ label: 'Code and 3D Outputs', href: 'https://github.com/hayatkhan20/YPL' }],
   },
@@ -171,6 +186,10 @@ const projects = [
       'Built the interactive map and backend APIs for selected study areas in Islamabad, Lahore, and Karachi. Integrated supplied GeoJSON for buildings, solar PV polygons, and study-area boundaries. Added multi-area filtering, rooftop popups, GeoJSON caching, and automated tests.',
     outcome:
       'Summarized 5,055 mapped PV features covering 124,771 m². Estimated 28.05 MW of installed capacity across the three study areas using assumptions of 2.58 m² and 580 W per panel. Delivered a public dashboard and a Dockerized application.',
+    details: [
+      'Integrated 3,604 building features and displayed study-area totals alongside building-level map popups.',
+      'Built an Express API for spatial filtering and cached GeoJSON responses. Added automated tests for the analysis and API.',
+    ],
     tags: ['Web GIS', 'React', 'TypeScript', 'MapLibre GL JS', 'Node.js', 'Docker'],
     links: [
       { label: 'Live Dashboard', href: 'https://uncounted-solar-gigawatts.onrender.com/' },
@@ -179,27 +198,43 @@ const projects = [
   },
   {
     title: 'Precision Agriculture: Remote Sensing-Based System Characterization',
+    context: 'Precision Agriculture Flagship Initiative, IGIS–NUST · 2024–2025',
     description:
-      'Developed remote sensing-based methodologies to optimize agricultural inputs at small farm scales. Processed high-resolution satellite datasets for crop system characterization and supported sustainable precision agriculture through data-driven analysis.',
-    tags: ['Remote Sensing', 'Precision Agriculture', 'GIS', 'Satellite Imagery'],
+      'Combined high-resolution satellite imagery and field observations to study within-field variation and support site-specific crop and soil management on small farms.',
+    details: [
+      'Interpolated field samples to map variation in soil pH, organic matter, electrical conductivity, phosphorus, and potassium across tobacco-growing areas.',
+      'Helped develop and validate methods for targeting agricultural inputs to local field conditions.',
+    ],
+    tags: ['Remote Sensing', 'Precision Agriculture', 'Spatial Interpolation', 'Soil Mapping'],
   },
   {
     title: 'Glacier and Glacial Lake Inventory of Northern Pakistan',
+    context: 'GLOF-II, Pakistan Meteorological Department · November 2023–July 2024',
     description:
-      'Created updated glacier and glacial lake inventories for northern Pakistan under the GLOF-II project. Generated standardized geospatial datasets for climate risk assessment and hazard analysis related to Glacial Lake Outburst Floods.',
+      'Contributed to glacier and glacial lake inventories across the Hindu Kush, Karakoram, and Himalayan regions of northern Pakistan.',
+    details: [
+      'Supported glacier delineation and characterization using satellite imagery, spectral indices, and digital elevation models.',
+      'Standardized the data for comparison with regional and international inventories and for glacial lake outburst flood assessment.',
+    ],
     tags: ['Remote Sensing', 'Glacier Inventory', 'GLOF', 'Climate Risk'],
   },
   {
     title: 'National Common Operating Picture for Disaster Management',
+    context: 'National Disaster Management Authority, Pakistan · May–September 2023',
     description:
-      'Developed a web-based geospatial platform for multi-hazard disaster management, early warning, risk assessment, and spatial data integration using modern Web GIS technologies.',
+      'Developed geospatial components of a national Web GIS platform for multi-hazard monitoring, early warning, and risk assessment.',
+    details: [
+      'Developed spatial interpolation algorithms for automated weather mapping and environmental data processing.',
+      'Integrated map services and datasets for centralized hazard visualization and analysis.',
+    ],
     tags: ['Disaster Management', 'Web GIS', 'GeoServer', 'GDAL', 'Django', 'React'],
     links: [{ label: 'NDMA', href: 'https://www.ndma.gov.pk/' }],
   },
   {
     title: 'Cropland Mapping Using Random Forest and ANN',
     description:
-      'Applied Random Forest and Artificial Neural Networks on fused optical-radar datasets for cropland classification, achieving high classification accuracy and evaluating model performance for agricultural mapping.',
+      'Fused optical and radar satellite data to compare Random Forest and artificial neural networks for cropland classification.',
+    outcome: 'In the project evaluation, Random Forest achieved 99.62% classification accuracy and the neural network achieved 99.82%.',
     tags: ['Machine Learning', 'Random Forest', 'ANN', 'Cropland Mapping', 'Remote Sensing'],
     links: [
       {
@@ -211,13 +246,18 @@ const projects = [
   {
     title: 'Sustainable Rural Development in Shangla: Organic Farming Site Selection',
     description:
-      'Developed a Spatial Decision Support System using GIS, Python, and AHP to identify optimal sites for organic farming and support sustainable rural employment.',
+      'Built a spatial suitability model to identify opportunities for organic farming and livelihood diversification in Shangla, Pakistan.',
+    details: [
+      'Used the Analytic Hierarchy Process and weighted overlay to combine soil, topography, land cover, drainage, and road accessibility.',
+      'The model classified 47.19% of the assessed area as highly or most suitable and 73.74% as moderately suitable or better.',
+    ],
     tags: ['GIS', 'AHP', 'Site Suitability', 'Rural Development', 'SDSS'],
     links: [
       {
         label: 'GitHub',
         href: 'https://github.com/hayatkhan20/Identification-of-suitable-sites-for-organic-farming-in-Shangla',
       },
+      { label: 'Conference Paper', href: 'https://doi.org/10.31428/10317/24292' },
     ],
   },
   {
@@ -262,13 +302,59 @@ const projects = [
   },
   {
     title: 'North Carolina Election Portal',
+    context: 'Independent collaboration with Dr. Jason Windett, UNC Charlotte · May 2025–April 2026',
     description:
-      'Developed a web-based election information portal with structured data views and interactive user-facing components for civic information access.',
-    tags: ['React', 'Web Application', 'Data Portal', 'Civic Technology'],
+      'Built a public research platform that connects voter registration, election history, census demographics, and historical electoral boundaries.',
+    details: [
+      'Designed PostgreSQL/PostGIS workflows for processing and querying electoral, demographic, and spatial data.',
+      'Implemented demographic filters, choropleth maps, and spatial comparisons across counties, precincts, state legislative districts, and congressional districts.',
+      'Enabled comparisons across boundary vintages so researchers can inspect geographic changes alongside changes in registration and election results.',
+    ],
+    tags: ['React', 'Web GIS', 'PostgreSQL/PostGIS', 'Electoral Geography'],
     links: [
       { label: 'Live Portal', href: 'https://ncelectionslive.com/' },
       { label: 'GitHub', href: 'https://github.com/hayatkhan20/demo-nc' },
     ],
+  },
+  {
+    title: 'Reserve Sites Management Plan, AlUla',
+    context: 'IUCN conservation planning project, Saudi Arabia · September–December 2023',
+    description:
+      'Contributed spatial analysis to a reserve management plan in AlUla, identifying areas of high biodiversity value and informing conservation zoning.',
+    details: [
+      'Applied systematic conservation planning with Marxan and CLUZ to evaluate land-use patterns and biodiversity priorities.',
+      'Used spatial optimization and multi-criteria analysis to identify priority areas for ecosystem management.',
+    ],
+    tags: ['Conservation Planning', 'Marxan', 'CLUZ', 'Spatial Optimization'],
+  },
+  {
+    title: 'Real-Time Geo-Environmental Monitoring System',
+    context: 'Integrated Geo-Technologies Research Project · September 2023–January 2024',
+    description:
+      'Built a sensor-to-dashboard workflow for recording and exploring environmental measurements with GPS locations.',
+    details: [
+      'Used NodeMCU, a DHT11 sensor, and GPS to stream environmental and location observations to a Linux-hosted database.',
+      'Developed a Django dashboard for real-time visualization and exploratory analysis.',
+    ],
+    tags: ['IoT', 'NodeMCU', 'GPS', 'Django', 'Environmental Monitoring'],
+  },
+  {
+    title: 'Land Cover and Surface Temperature in Swat Valley',
+    context: 'Research manuscript, Swat Valley, Pakistan',
+    description:
+      'Used machine learning and satellite remote sensing to map land use and land cover and assess how land-cover patterns relate to surface temperature.',
+    tags: ['Machine Learning', 'Remote Sensing', 'Land Cover', 'Land Surface Temperature'],
+  },
+  {
+    title: 'Cross-Border Logistics Tracking and Geo-Analytics',
+    context: 'International logistics project · October 2025–March 2026',
+    description:
+      'Developed a geospatial system for fleet tracking, routing, and telemetry analysis on cross-border routes.',
+    details: [
+      'Implemented offline GPS synchronization to preserve tracking continuity on routes with intermittent connectivity.',
+      'Integrated AWS IoT, S3, Valkey, and GraphHopper for telemetry ingestion, routing, and fleet monitoring.',
+    ],
+    tags: ['GPS Tracking', 'AWS IoT', 'GraphHopper', 'Telemetry'],
   },
   {
     title: 'UAV-Based Photogrammetric Terrain and Elevation Modeling Using Pix4D',
@@ -354,6 +440,8 @@ const awards = [
   { text: 'IDEAS 2024 Showcase' },
   { text: 'NUST High Achiever Award' },
   { text: 'High Achiever Scholarship' },
+  { text: 'NUST Lapel Pin Award, two-time recipient' },
+  { text: 'Treasurer, NUST Adventure Club (2023–2024) and NUST Book Club (2022–2023)' },
 ];
 
 function Header() {
@@ -515,6 +603,14 @@ function ProjectCard({ project }) {
       {project.context && <p className="project-context">{project.context}</p>}
       <p>{project.description}</p>
       {project.outcome && <p>{project.outcome}</p>}
+      {project.details && (
+        <details className="project-details">
+          <summary>Methods and results</summary>
+          <ul>
+            {project.details.map((detail) => <li key={detail}>{detail}</li>)}
+          </ul>
+        </details>
+      )}
       <div className="tag-list" aria-label={`${project.title} tags`}>
         {project.tags.map((tag) => (
           <span key={tag}>{tag}</span>
@@ -568,25 +664,11 @@ export default function App() {
         <Section id="publications" title="Publications and Presentations">
           <div className="publication-list">
             <article>
-              <h3>Journal Manuscript</h3>
-              <p>
-                Abid, H. U., Zafar, M., Siddiqui, M. S., Arslan, M., Shah, W. U. Machine Learning-Based Land Use and
-                Land Cover Classification for Assessing Land Surface Temperature in Swat Valley, Pakistan. Manuscript
-                ready for submission.
-              </p>
-            </article>
-            <article>
-              <h3>Conference Papers and Presentations</h3>
-              <p>
-                Abid, H. U., Farooq, M., Arslan, M., Aslam, A. Promoting Sustainable Livelihoods in Shangla: A
-                Geospatial Analysis for Organic Farming Suitability. Accepted for Oral Presentation, SUPTM 2026, MDPI /
-                Sciforum.
-              </p>
-              <p>
-                Abid, H. U., Zafar, S. M., Arslan, M., Essa, M. Unlocking the Potential: Leveraging Blockchain for Land
-                Parcel Tokenization in Pakistan's Land Management. Universidad Politecnica de Cartagena.
-              </p>
+              <h3>Unlocking the Potential: Leveraging Blockchain for Land Parcel Tokenization in Pakistan’s Land Management</h3>
+              <p>Abid, H. U., Zafar, S. M., Arslan, M., and Essa, M. (2026).</p>
+              <p>Conference paper, SUPTM 2026 proceedings, Universidad Politécnica de Cartagena.</p>
               <div className="publication-links" aria-label="Blockchain publication links">
+                <a href="https://doi.org/10.31428/10317/24202" target="_blank" rel="noreferrer">DOI</a>
                 <a
                   href="https://repositorio.upct.es/entities/publication/aab6a932-ebc8-436d-8424-31ad693d3a15"
                   target="_blank"
@@ -602,6 +684,19 @@ export default function App() {
                   Scholar
                 </a>
               </div>
+            </article>
+            <article>
+              <h3>Promoting Sustainable Livelihoods in Shangla: A Geospatial Analysis for Organic Farming Suitability</h3>
+              <p>Zafar, S. M., and Abid, H. U. (2026).</p>
+              <p>Conference paper, SUPTM 2026 proceedings, Universidad Politécnica de Cartagena.</p>
+              <div className="publication-links" aria-label="Shangla publication links">
+                <a href="https://doi.org/10.31428/10317/24292" target="_blank" rel="noreferrer">DOI</a>
+              </div>
+            </article>
+            <article>
+              <h3>Machine Learning-Based Land Use and Land Cover Classification for Assessing Land Surface Temperature in Swat Valley, Pakistan</h3>
+              <p>Abid, H. U., Zafar, M., Siddiqui, M. S., Arslan, M., and Shah, W. U.</p>
+              <p>Research manuscript.</p>
             </article>
           </div>
         </Section>
@@ -639,7 +734,7 @@ export default function App() {
           </div>
         </Section>
 
-        <Section id="experience" title="Experience" className="dense-section">
+        <Section id="experience" title="Research and Professional Experience" className="dense-section">
           <div className="timeline">
             {experience.map((item) => (
               <TimelineItem key={`${item.role}-${item.period}`} item={item} />
@@ -658,7 +753,7 @@ export default function App() {
           </div>
         </Section>
 
-        <Section id="awards" title="Awards" className="dense-section">
+        <Section id="awards" title="Awards and Service" className="dense-section">
           <article className="award-panel">
             <ul className="award-list">
               {awards.map((award) => (

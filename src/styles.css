@@ -330,6 +330,25 @@ li + li {
   font-size: 0.94rem;
 }
 
+.project-details {
+  margin-top: 0.75rem;
+}
+
+.project-details summary {
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.project-details summary:hover {
+  text-decoration: underline;
+}
+
+.project-details ul {
+  margin-top: 0.45rem;
+  color: var(--text-muted);
+}
+
 .card h3,
 .timeline-item h3,
 .publication-list h3,
