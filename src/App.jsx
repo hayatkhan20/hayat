@@ -1,10 +1,12 @@
+import { useRef, useState } from 'react';
+
 const navItems = [
   { label: 'Research', href: '#research' },
-  { label: 'Education', href: '#education' },
-  { label: 'Experience', href: '#experience' },
   { label: 'Projects', href: '#projects' },
   { label: 'Publications', href: '#publications' },
   { label: 'Talks', href: '#talks' },
+  { label: 'Education', href: '#education' },
+  { label: 'Experience', href: '#experience' },
   { label: 'Skills', href: '#skills' },
   { label: 'Awards', href: '#awards' },
   { label: 'CV', href: '#cv' },
@@ -355,15 +357,35 @@ const awards = [
 ];
 
 function Header() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef(null);
+
+  function handleMenuKey(event) {
+    if (event.key === 'Escape' && menuOpen) {
+      setMenuOpen(false);
+      menuButton.current.focus();
+    }
+  }
+
   return (
     <header className="site-header">
-      <nav className="nav" aria-label="Main navigation">
-        <a className="nav-brand" href="#top" aria-label="Hayat Ullah Abid home">
+      <nav className="nav" aria-label="Main navigation" onKeyDown={handleMenuKey}>
+        <a className="nav-brand" href="#top" aria-label="Hayat Ullah Abid home" onClick={() => setMenuOpen(false)}>
           Hayat Ullah Abid
         </a>
-        <div className="nav-links">
+        <button
+          className="nav-toggle"
+          type="button"
+          ref={menuButton}
+          aria-expanded={menuOpen}
+          aria-controls="primary-links"
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          {menuOpen ? 'Close menu' : 'Menu'}
+        </button>
+        <div id="primary-links" className="nav-links" data-open={menuOpen}>
           {navItems.map((item) => (
-            <a key={item.href} href={item.href}>
+            <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>
               {item.label}
             </a>
           ))}
@@ -392,10 +414,10 @@ function ExternalLink({ href, children, variant = 'secondary', download }) {
 
 function Section({ id, eyebrow, title, children, className = '' }) {
   return (
-    <section id={id} className={`section ${className}`}>
+    <section id={id} className={`section ${className}`} aria-labelledby={`${id}-title`}>
       <div className="section-heading">
         {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-        <h2>{title}</h2>
+        <h2 id={`${id}-title`}>{title}</h2>
       </div>
       <div className="section-content">{children}</div>
     </section>
@@ -406,10 +428,10 @@ function Hero() {
   return (
     <section id="top" className="hero" aria-labelledby="hero-title">
       <div className="profile-panel">
-        <img className="profile-photo" src={profileImage} alt="Portrait placeholder for Hayat Ullah Abid" />
+        <img className="profile-photo" src={profileImage} alt="Hayat Ullah Abid in graduation attire" />
         <div>
-          <h2 id="hero-title">Hayat Ullah Abid</h2>
-          <p className="role">Geo-Informatics Engineer | Prospective Graduate Researcher</p>
+          <h1 id="hero-title">Hayat Ullah Abid</h1>
+          <p className="role">Geo-Informatics Engineer</p>
           <p className="location">Islamabad, Pakistan</p>
           <a className="email-link" href={links.email}>
             hayatgcmhs@gmail.com
@@ -417,33 +439,28 @@ function Hero() {
         </div>
         <div className="button-row" aria-label="Profile links">
           <ExternalLink href={links.cv} variant="primary">
-            CV
+            Academic CV
           </ExternalLink>
-          <ExternalLink href={links.email}>Email</ExternalLink>
+          <ExternalLink href={links.scholar}>Google Scholar</ExternalLink>
           <ExternalLink href={links.github}>GitHub</ExternalLink>
           <ExternalLink href={links.linkedin}>LinkedIn</ExternalLink>
-          <ExternalLink href={links.twitter}>X/Twitter</ExternalLink>
-          <ExternalLink href={links.scholar}>Google Scholar</ExternalLink>
         </div>
       </div>
 
       <div className="bio-panel">
+        <h2>GeoAI and Remote Sensing</h2>
         <p>
-          I am a Geo-Informatics Engineer and Full Stack GIS Developer with research interests in GeoAI, remote sensing,
-          spatial data science, Web GIS, and environmental geospatial systems. My work focuses on building data-driven
-          geospatial solutions for precision agriculture, disaster risk management, glacier and GLOF assessment, land
-          information systems, and spatial decision support.
+          I use satellite imagery, machine learning, and spatial analysis to study agriculture, climate, and disaster risk.
+          My projects include cropland mapping, glacier inventories, and building-level urban heat assessment.
         </p>
         <p>
-          I received my B.E. in Geo-Informatics Engineering from the National University of Sciences and Technology,
-          Pakistan, and have worked on research and applied geospatial projects involving satellite imagery, machine
-          learning, Web GIS platforms, spatial databases, IoT telemetry, and cloud-integrated geospatial systems. I am
-          currently seeking funded MS/PhD opportunities in GIScience, GeoAI, remote sensing, and spatial data science.
+          I earned my B.E. in Geo-Informatics Engineering from NUST with a CGPA of 3.74/4.00. I am seeking funded MS or
+          PhD opportunities in GeoAI, remote sensing, and spatial data science.
         </p>
-        <p className="research-line">
-          <strong>Research interests:</strong> GeoAI, Remote Sensing, Spatial Data Science, Web GIS, Disaster Risk,
-          Precision Agriculture
-        </p>
+        <div className="button-row">
+          <a className="button button-primary" href="#projects">View projects</a>
+          <a className="button" href="#publications">View publications</a>
+        </div>
       </div>
     </section>
   );
@@ -528,11 +545,12 @@ function Footer() {
 export default function App() {
   return (
     <>
+      <a className="skip-link" href="#content">Skip to content</a>
       <Header />
-      <main className="page-shell">
+      <main className="page-shell" id="content" tabIndex={-1}>
         <Hero />
 
-        <Section id="research" eyebrow="Research" title="Research Interests">
+        <Section id="research" title="Research Interests">
           <div className="card-grid">
             {researchInterests.map((interest) => (
               <ResearchCard key={interest.title} {...interest} />
@@ -540,34 +558,7 @@ export default function App() {
           </div>
         </Section>
 
-        <Section id="education" eyebrow="Training" title="Education">
-          <div className="timeline">
-            {education.map((item) => (
-              <article className="timeline-item compact" key={item.degree}>
-                <div>
-                  <h3>{item.degree}</h3>
-                  <p className="organization">{item.school}</p>
-                </div>
-                <p className="period">{item.period}</p>
-                <ul>
-                  {item.details.map((detail) => (
-                    <li key={detail}>{detail}</li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
-        </Section>
-
-        <Section id="experience" eyebrow="Academic and Applied Work" title="Experience" className="dense-section">
-          <div className="timeline">
-            {experience.map((item) => (
-              <TimelineItem key={`${item.role}-${item.period}`} item={item} />
-            ))}
-          </div>
-        </Section>
-
-        <Section id="projects" eyebrow="Selected Work" title="Selected Projects" className="dense-section">
+        <Section id="projects" title="Selected Projects" className="dense-section">
           <div className="project-grid">
             {projects.map((project) => (
               <ProjectCard key={project.title} project={project} />
@@ -575,7 +566,7 @@ export default function App() {
           </div>
         </Section>
 
-        <Section id="publications" eyebrow="Writing" title="Publications and Presentations">
+        <Section id="publications" title="Publications and Presentations">
           <div className="publication-list">
             <article>
               <h3>Journal Manuscript</h3>
@@ -630,7 +621,34 @@ export default function App() {
           </div>
         </Section>
 
-        <Section id="skills" eyebrow="Methods" title="Technical Skills" className="dense-section">
+        <Section id="education" title="Education">
+          <div className="timeline">
+            {education.map((item) => (
+              <article className="timeline-item compact" key={item.degree}>
+                <div>
+                  <h3>{item.degree}</h3>
+                  <p className="organization">{item.school}</p>
+                </div>
+                <p className="period">{item.period}</p>
+                <ul>
+                  {item.details.map((detail) => (
+                    <li key={detail}>{detail}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </Section>
+
+        <Section id="experience" title="Experience" className="dense-section">
+          <div className="timeline">
+            {experience.map((item) => (
+              <TimelineItem key={`${item.role}-${item.period}`} item={item} />
+            ))}
+          </div>
+        </Section>
+
+        <Section id="skills" title="Technical Skills" className="dense-section">
           <div className="skills-grid">
             {skillGroups.map((group) => (
               <article className="skill-group" key={group.title}>
@@ -641,7 +659,7 @@ export default function App() {
           </div>
         </Section>
 
-        <Section id="awards" eyebrow="Recognition" title="Awards" className="dense-section">
+        <Section id="awards" title="Awards" className="dense-section">
           <article className="award-panel">
             <ul className="award-list">
               {awards.map((award) => (
@@ -659,7 +677,7 @@ export default function App() {
           </article>
         </Section>
 
-        <Section id="cv" eyebrow="Curriculum Vitae" title="CV" className="dense-section">
+        <Section id="cv" title="CV" className="dense-section">
           <div className="cv-panel">
             <div>
               <h3>Academic CV</h3>
@@ -671,7 +689,7 @@ export default function App() {
           </div>
         </Section>
 
-        <Section id="contact" eyebrow="Contact" title="Contact">
+        <Section id="contact" title="Contact">
           <div className="contact-panel">
             <div>
               <h3>Hayat Ullah Abid</h3>
