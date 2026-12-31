@@ -9,7 +9,7 @@ const navItems = [
   { label: 'Experience', href: '#experience' },
   { label: 'Skills', href: '#skills' },
   { label: 'Awards', href: '#awards' },
-  { label: 'Activities', href: '#activities' },
+  { label: 'Leadership & Service', href: '#activities' },
   { label: 'CV', href: '#cv' },
   { label: 'Contact', href: '#contact' },
 ];
@@ -63,7 +63,7 @@ const education = [
   {
     degree: 'B.E. Geo-Informatics Engineering',
     school: 'National University of Sciences and Technology, Islamabad, Pakistan',
-    period: '2020 to 2024',
+    period: 'September 2020 to June 2024',
     details: ['GPA: 3.74/4.00', 'High Achiever Scholarship', 'NUST High Achiever Award'],
   },
   {
@@ -76,7 +76,11 @@ const education = [
     degree: 'O-levels, Science',
     school: 'The Fazle Haq College, Mardan, Pakistan',
     period: '2015 to 2017',
-    details: ["Grade: 7 A's", 'Fully Funded Scholarship, Government of Pakistan, KPK'],
+    details: [
+      "Grade: 7 A's",
+      'Fully Funded Scholarship, Government of Pakistan, KPK',
+      'School awards for second place in annual, O-level, and AS-level examinations, 2013–2017',
+    ],
   },
 ];
 
@@ -117,6 +121,7 @@ const experience = [
       'Lead development of GeoMetro Cockpit, an enterprise Web GIS platform serving more than 300 companies, and contribute to ASB Viewer.',
       'Supported the Cockpit’s expansion from Germany to Austria, Switzerland, France, Belgium, and Italy.',
       'Delivered 50+ feature enhancements including ZIP-code management, dynamic visualization, authentication, and country-wide layers.',
+      'Integrated GeoServer layers, updated MySQL databases, and built Auth0-based user administration for sales territory planning.',
       'Implemented PDF and CSV export tools for geospatial data reporting.',
       'Improved application performance, usability, and backend stability across geospatial systems.',
     ],
@@ -159,7 +164,7 @@ const projects = [
     description:
       'Led a two-person team in a pilot at the University of Maryland, College Park. We combined FortyGuard 60 m temperature estimates, Overture Maps buildings, Sentinel-2 leaf area index, and a NAIP-derived canopy height model. We modeled sun and tree shade on roofs and façades at four times on August 29 to rank buildings for cooling assessment.',
     outcome:
-      'Linked 12,088 temperature estimates to 3,694 building profiles. Ranked 739 buildings in the highest relative priority group and screened 308 preliminary tree-planting zones for field verification. Delivered six reproducible notebooks and helped build and present the public dashboard.',
+      'Linked 12,088 temperature estimates to 3,694 building profiles. Ranked 739 buildings in the highest relative priority group and screened 308 preliminary tree-planting zones for field verification. Delivered six reproducible notebooks and helped build and present the public dashboard. FortyGuard recognized the project with a certificate of demonstrated excellence.',
     tags: ['Urban Heat', 'Python', 'Google Earth Engine', 'Solar Modeling', 'React', 'MapLibre GL JS'],
     links: [
       { label: 'Live Dashboard', href: 'https://urban-heat-decision-intelligence.onrender.com/' },
@@ -436,12 +441,20 @@ const skillGroups = [
 ];
 
 const awards = [
-  { text: 'Winner, Partnership for Climate Action, NUST, 2024' },
+  { text: 'First Prize, Partnership for Climate Action Youth Event, NUST, February 2023' },
   { text: 'Finalist, FICS 2024, Finding Innovative and Creative Solutions', href: 'https://fics.nust.edu.pk/' },
   { text: 'IDEAS 2024 Showcase' },
   { text: 'NUST High Achiever Award' },
   { text: 'High Achiever Scholarship' },
   { text: 'NUST Lapel Pin Award, two-time recipient' },
+];
+
+const professionalDevelopment = [
+  'Esri — Getting Started with Spatial Analysis (December 2022) and Basics of JavaScript Web Apps (February 2023)',
+  'Johns Hopkins University via Coursera — HTML, CSS, and JavaScript for Web Developers (February 2023)',
+  'DigiSkills — AutoCAD and WordPress training (June–September 2021)',
+  'Cybervision International with UNDP, Digital Skills for KP — Web Development in Node.js (March–August 2021)',
+  'Pakistan Engineering Council — Initial professional registration (April 2025)',
 ];
 
 const activities = [
@@ -451,7 +464,6 @@ const activities = [
     roles: [
       { title: 'Office Bearer (Treasurer)', period: 'Sep 2023 – May 2024' },
       { title: 'Director, Finance', period: 'Sep 2022 – Aug 2023' },
-      { title: 'Director, Admin Events', period: 'Sep 2021 – Aug 2022' },
       {
         title: 'Team Member, Finance',
         period: 'Sep 2021 – Aug 2022',
@@ -468,6 +480,8 @@ const activities = [
         period: 'Sep 2022 – Aug 2023',
         certificate: { file: 'book-club-treasurer.pdf', label: 'Book Club Treasurer certificate' },
       },
+      { title: 'Director, Admin Events', period: 'Sep 2021 – Aug 2022' },
+      { title: 'Volunteer and Donor, Book Drive' },
     ],
   },
   {
@@ -478,7 +492,10 @@ const activities = [
   {
     organization: 'SDG Student Hub, NUST',
     location: 'Islamabad, Pakistan',
-    roles: [{ title: 'Team Lead, Admin Coordination', period: 'Sep 2021 – Aug 2023' }],
+    roles: [
+      { title: 'Team Lead, Admin Coordination', period: 'Sep 2021 – Aug 2023' },
+      { title: 'Participant, National Dialogues on the Sustainable Development Goals', period: 'Apr 2022' },
+    ],
   },
   {
     organization: 'NUST Debating Society',
@@ -489,12 +506,19 @@ const activities = [
         period: 'Oct 2020 – Aug 2022',
         certificate: { file: 'parliamentary-debates.png', label: 'Parliamentary Debates certificate (2021–22)' },
       },
+      { title: 'Participant, Intra-NUST Parliamentary Debates', period: '2021' },
     ],
   },
   {
     organization: 'NUST Cyber Security Club',
     location: 'Islamabad, Pakistan',
-    roles: [{ title: 'Team Member, Finance', period: 'Oct 2020 – Aug 2022' }],
+    roles: [
+      {
+        title: 'Team Member, Finance',
+        period: 'Oct 2020 – Aug 2022',
+        note: 'Maintained financial records and receipts for club activities and events.',
+      },
+    ],
   },
   {
     organization: 'Pakistan Ideological Civilization',
@@ -504,13 +528,34 @@ const activities = [
   {
     organization: 'NUST Orientation',
     location: 'Islamabad, Pakistan',
-    roles: [{ title: 'Team Member, School Organizing Committee', period: 'Sep 2021 – Aug 2022' }],
+    roles: [
+      {
+        title: 'Team Member, School Organizing Committee',
+        period: 'Sep 2021 – Aug 2022',
+        note: 'Received a Certificate of Merit for supporting the November 2021 orientation.',
+      },
+    ],
   },
   {
     organization: 'GIS Day, NUST',
     location: 'Pakistan',
     roles: [{ title: 'Director, Sponsorships', period: 'Aug 2021' }],
   },
+  {
+    organization: 'NUST Community Service Learning',
+    location: 'Islamabad, Pakistan',
+    roles: [{ title: 'Completed the Community Service Learning course', period: 'Jun 2024' }],
+  },
+];
+
+const additionalActivities = [
+  'Twin Cities Model United Nations — Outstanding Diplomacy recognition',
+  'Lahore University of Management Sciences — Participant, 15th LUMUN conference',
+  'NUST — Participant in rock climbing training',
+  'Roots IVY International Schools — Basketball Player of the Year, 2017–18',
+  'Inter Public School Sports Festival, Divisional Public School & College Faisalabad — Cricket participant',
+  'Association for Academic Quality — AFAQ Encyclopedia Test Competition participant',
+  'The Fazlehaq College, Mardan — Abdali House prefect, house inauguration participant (2014), and March Past distinctions (2012–13 and 2015)',
 ];
 
 function Header() {
@@ -767,6 +812,11 @@ export default function App() {
               <p>Abid, H. U., Zafar, M., Siddiqui, M. S., Arslan, M., and Shah, W. U.</p>
               <p>Research manuscript.</p>
             </article>
+            <article>
+              <h3>Oral Presentation at IC-WEES 2023</h3>
+              <p>International Conference on Water, Energy, and Environment for Sustainability, August 16–18, 2023.</p>
+              <p>Organized by the School of Natural Sciences, NUST.</p>
+            </article>
           </div>
         </Section>
 
@@ -820,6 +870,12 @@ export default function App() {
               </article>
             ))}
           </div>
+          <details className="portfolio-details">
+            <summary>Courses and professional development</summary>
+            <ul>
+              {professionalDevelopment.map((course) => <li key={course}>{course}</li>)}
+            </ul>
+          </details>
         </Section>
 
         <Section id="awards" title="Awards and Recognition" className="dense-section">
@@ -840,17 +896,18 @@ export default function App() {
           </article>
         </Section>
 
-        <Section id="activities" title="Co-curricular Activities">
+        <Section id="activities" title="Leadership & Service">
           <div className="card-grid activities-grid">
             {activities.map(({ organization, location, roles }) => (
               <article className="card activity-card" key={organization}>
                 <h3>{organization}</h3>
                 <p className="activity-meta">{location}</p>
                 <ul className="activity-roles" role="list">
-                  {roles.map(({ title, period, certificate }) => (
+                  {roles.map(({ title, period, note, certificate }) => (
                     <li key={title}>
                       <strong>{title}</strong>
-                      <span className="activity-meta">{period}</span>
+                      {period && <span className="activity-meta">{period}</span>}
+                      {note && <p className="activity-meta">{note}</p>}
                       {certificate && (
                         <a
                           className="activity-certificate"
@@ -867,6 +924,12 @@ export default function App() {
               </article>
             ))}
           </div>
+          <details className="portfolio-details">
+            <summary>Debate, school and sports activities</summary>
+            <ul>
+              {additionalActivities.map((activity) => <li key={activity}>{activity}</li>)}
+            </ul>
+          </details>
         </Section>
 
         <Section id="cv" title="CV" className="dense-section">
