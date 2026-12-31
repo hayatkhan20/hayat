@@ -9,6 +9,7 @@ const navItems = [
   { label: 'Experience', href: '#experience' },
   { label: 'Skills', href: '#skills' },
   { label: 'Awards', href: '#awards' },
+  { label: 'Activities', href: '#activities' },
   { label: 'CV', href: '#cv' },
   { label: 'Contact', href: '#contact' },
 ];
@@ -441,7 +442,75 @@ const awards = [
   { text: 'NUST High Achiever Award' },
   { text: 'High Achiever Scholarship' },
   { text: 'NUST Lapel Pin Award, two-time recipient' },
-  { text: 'Treasurer, NUST Adventure Club (2023–2024) and NUST Book Club (2022–2023)' },
+];
+
+const activities = [
+  {
+    organization: 'NUST Adventure Club',
+    location: 'Islamabad, Pakistan',
+    roles: [
+      { title: 'Office Bearer (Treasurer)', period: 'Sep 2023 – May 2024' },
+      { title: 'Director, Finance', period: 'Sep 2022 – Aug 2023' },
+      { title: 'Director, Admin Events', period: 'Sep 2021 – Aug 2022' },
+      {
+        title: 'Team Member, Finance',
+        period: 'Sep 2021 – Aug 2022',
+        certificate: { file: 'adventure-club-finance.jpeg', label: 'Executive Finance certificate (2021–22)' },
+      },
+    ],
+  },
+  {
+    organization: 'NUST Book Club',
+    location: 'Islamabad, Pakistan',
+    roles: [
+      {
+        title: 'Office Bearer (Treasurer)',
+        period: 'Sep 2022 – Aug 2023',
+        certificate: { file: 'book-club-treasurer.pdf', label: 'Book Club Treasurer certificate' },
+      },
+    ],
+  },
+  {
+    organization: 'Wall of Hope, NUST',
+    location: 'Islamabad, Pakistan',
+    roles: [{ title: 'Team Lead, Admin Coordination and Verification', period: 'Sep 2021 – May 2024' }],
+  },
+  {
+    organization: 'SDG Student Hub, NUST',
+    location: 'Islamabad, Pakistan',
+    roles: [{ title: 'Team Lead, Admin Coordination', period: 'Sep 2021 – Aug 2023' }],
+  },
+  {
+    organization: 'NUST Debating Society',
+    location: 'Islamabad, Pakistan',
+    roles: [
+      {
+        title: 'Team Member, Parliamentary Debates',
+        period: 'Oct 2020 – Aug 2022',
+        certificate: { file: 'parliamentary-debates.png', label: 'Parliamentary Debates certificate (2021–22)' },
+      },
+    ],
+  },
+  {
+    organization: 'NUST Cyber Security Club',
+    location: 'Islamabad, Pakistan',
+    roles: [{ title: 'Team Member, Finance', period: 'Oct 2020 – Aug 2022' }],
+  },
+  {
+    organization: 'Pakistan Ideological Civilization',
+    location: 'Pakistan',
+    roles: [{ title: 'Team Member, Capital Civilization', period: 'Aug 2021 – Present' }],
+  },
+  {
+    organization: 'NUST Orientation',
+    location: 'Islamabad, Pakistan',
+    roles: [{ title: 'Team Member, School Organizing Committee', period: 'Sep 2021 – Aug 2022' }],
+  },
+  {
+    organization: 'GIS Day, NUST',
+    location: 'Pakistan',
+    roles: [{ title: 'Director, Sponsorships', period: 'Aug 2021' }],
+  },
 ];
 
 function Header() {
@@ -753,7 +822,7 @@ export default function App() {
           </div>
         </Section>
 
-        <Section id="awards" title="Awards and Service" className="dense-section">
+        <Section id="awards" title="Awards and Recognition" className="dense-section">
           <article className="award-panel">
             <ul className="award-list">
               {awards.map((award) => (
@@ -769,6 +838,35 @@ export default function App() {
               ))}
             </ul>
           </article>
+        </Section>
+
+        <Section id="activities" title="Co-curricular Activities">
+          <div className="card-grid activities-grid">
+            {activities.map(({ organization, location, roles }) => (
+              <article className="card activity-card" key={organization}>
+                <h3>{organization}</h3>
+                <p className="activity-meta">{location}</p>
+                <ul className="activity-roles" role="list">
+                  {roles.map(({ title, period, certificate }) => (
+                    <li key={title}>
+                      <strong>{title}</strong>
+                      <span className="activity-meta">{period}</span>
+                      {certificate && (
+                        <a
+                          className="activity-certificate"
+                          href={`${import.meta.env.BASE_URL}certificates/${certificate.file}`}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          {certificate.label}
+                        </a>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
         </Section>
 
         <Section id="cv" title="CV" className="dense-section">
